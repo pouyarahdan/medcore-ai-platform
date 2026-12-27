@@ -1,17 +1,18 @@
-from fastapi import APIRouter, File, UploadFile, Depends, HTTPException
+
+from fastapi import APIRouter, File, UploadFile, Depends
 from sqlalchemy.orm import Session
 
 from backend.services.analyze_service import run_analysis
 from backend.database.database import get_db
+from backend.image_validation import (
+    MAX_FILE_SIZE,
+    validate_image_content
+)
+
 
 router = APIRouter(
     tags=["Analysis"]
 )
-
-ALLOWED_CONTENT_TYPES = {
-    "image/jpeg",
-    "image/png"
-}
 
 
 @router.post("/analyze")
@@ -19,20 +20,17 @@ async def analyze(
     file: UploadFile = File(...),
     db: Session = Depends(get_db)
 ):
-    if file.content_type not in ALLOWED_CONTENT_TYPES:
-        raise HTTPException(
-            status_code=400,
-            detail="Unsupported file type"
-        )
+    # Read the uploaded file with a size limit
+    file_content = await file.read(MAX_FILE_SIZE + 1)
 
-    file_content = await file.read()
+    # Validate the image using shared security rules
+    validate_image_content(
+        file_content,
+        file.content_type
+    )
 
-    if not file_content:
-        raise HTTPException(
-            status_code=400,
-            detail="Empty file"
-        )
-
+    # Reset the file pointer before analysis
     await file.seek(0)
 
+    # Run the analysis service
     return await run_analysis(file, db)

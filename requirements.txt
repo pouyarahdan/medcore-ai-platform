@@ -2,3 +2,4 @@ fastapi==0.129.0
 uvicorn==0.41.0
 SQLAlchemy==2.0.51
 python-multipart==0.0.22
+Pillow>=11,<13

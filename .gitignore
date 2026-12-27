@@ -209,3 +209,7 @@ __marimo__/
 
 # Downloaded medical datasets
 backend/data/medmnist/
+
+
+# User-uploaded images and runtime files
+/uploads/

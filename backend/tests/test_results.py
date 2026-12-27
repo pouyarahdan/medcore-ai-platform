@@ -1,3 +1,17 @@
+
+import io
+from PIL import Image
+
+
+def create_test_png():
+    file = io.BytesIO()
+
+    image = Image.new("RGB", (10, 10), color="white")
+    image.save(file, format="PNG")
+
+    return file.getvalue()
+
+
 def test_get_results(client):
     response = client.get("/results")
 
@@ -11,7 +25,7 @@ def test_get_result_by_job_id(client):
         files={
             "file": (
                 "result_test.png",
-                b"fake image data",
+                create_test_png(),
                 "image/png"
             )
         }

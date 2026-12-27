@@ -1,5 +1,19 @@
+
+import io
+from PIL import Image
+
+
+def create_test_png():
+    file = io.BytesIO()
+
+    image = Image.new("RGB", (10, 10), color="white")
+    image.save(file, format="PNG")
+
+    return file.getvalue()
+
+
 def test_analyze_with_file(client):
-    file_content = b"fake image data"
+    file_content = create_test_png()
 
     response = client.post(
         "/analyze",
@@ -21,7 +35,7 @@ def test_analyze_with_file(client):
 
 
 def test_analyze_result_can_be_retrieved(client):
-    file_content = b"fake image data"
+    file_content = create_test_png()
 
     response = client.post(
         "/analyze",
@@ -85,4 +99,42 @@ def test_analyze_empty_file(client):
     assert response.status_code == 400
     assert response.json() == {
         "detail": "Empty file"
+    }
+
+
+def test_analyze_rejects_fake_image(client):
+    response = client.post(
+        "/analyze",
+        files={
+            "file": (
+                "fake.png",
+                b"This is not a real image",
+                "image/png"
+            )
+        }
+    )
+
+    assert response.status_code == 400
+    assert response.json() == {
+        "detail": "Invalid or corrupted image file"
+    }
+
+
+def test_analyze_rejects_oversized_file(client):
+    file_content = b"x" * (5 * 1024 * 1024 + 1)
+
+    response = client.post(
+        "/analyze",
+        files={
+            "file": (
+                "large.png",
+                file_content,
+                "image/png"
+            )
+        }
+    )
+
+    assert response.status_code == 413
+    assert response.json() == {
+        "detail": "File too large. Maximum allowed size is 5 MB."
     }
