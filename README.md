@@ -63,6 +63,15 @@ MedCore AI is a personal software engineering and machine learning project explo
 
 Both image endpoints use the same validation module in `backend/image_validation.py`.
 
+
+### Architecture Documentation
+
+For a detailed overview of the backend architecture,
+component responsibilities, and API workflows, see:
+
+[View Architecture Documentation](docs/ARCHITECTURE.md)
+
+
 ## Getting Started
 
 Run these commands **from the repository root**.
