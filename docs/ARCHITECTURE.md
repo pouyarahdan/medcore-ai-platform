@@ -15,6 +15,7 @@ medical AI platform.
 
 ## 2. Current Architecture
 
+
 ```mermaid
 flowchart TD
     Client["API Client"] --> API["FastAPI Backend"]
@@ -23,18 +24,19 @@ flowchart TD
     API --> Analyze["Analyze Endpoint"]
     API --> Results["Results Endpoints"]
 
-    Upload --> Validator["Shared Image Validation"]
-    Analyze --> Validator
+    Upload --> UV["Image Validation - Upload"]
+    UV --> Files["Local File Storage"]
 
-    Upload --> Files["Local File Storage"]
+    Analyze --> AV["Image Validation - Analyze"]
+    AV --> Service["Analysis Service"]
 
-    Analyze --> Service["Analysis Service"]
     Service --> Classifier["Mock Classifier"]
     Service --> Storage["Database Operations"]
 
     Results --> Storage
     Storage --> DB[("SQLite Database")]
 ```
+
 
 ## 3. Core Components
 
