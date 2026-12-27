@@ -1,3 +1,4 @@
+
 import os
 
 
@@ -9,12 +10,12 @@ class Settings:
 
     VERSION = os.getenv(
         "MEDCORE_VERSION",
-        "1.0.0"
+        "0.1.0-dev"
     )
 
     DEBUG = os.getenv(
         "MEDCORE_DEBUG",
-        "True"
+        "False"
     ).lower() == "true"
 
 
