@@ -19,7 +19,7 @@ def test_get_results(client):
     assert isinstance(response.json(), list)
 
 
-def test_get_result_by_job_id(client):
+def test_get_result_by_job_id(client, mock_classifier):
     analyze_response = client.post(
         "/analyze",
         files={

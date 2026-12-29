@@ -12,7 +12,7 @@ def create_test_png():
     return file.getvalue()
 
 
-def test_analyze_with_file(client):
+def test_analyze_with_file(client, mock_classifier):
     file_content = create_test_png()
 
     response = client.post(
@@ -34,7 +34,9 @@ def test_analyze_with_file(client):
     assert data["status"] == "completed"
 
 
-def test_analyze_result_can_be_retrieved(client):
+def test_analyze_result_can_be_retrieved(
+    client, mock_classifier
+):
     file_content = create_test_png()
 
     response = client.post(

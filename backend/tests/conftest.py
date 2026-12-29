@@ -52,3 +52,17 @@ def client(db_session):
         yield test_client
 
     app.dependency_overrides.clear() 
+
+@pytest.fixture
+def mock_classifier(monkeypatch):
+    class FakeClassifier:
+        def predict(self, file):
+            return {
+                "prediction": "Normal",
+                "confidence": 0.85
+            }
+
+    monkeypatch.setattr(
+        "backend.services.analyze_service.SimpleClassifier",
+        FakeClassifier
+    )

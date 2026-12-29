@@ -213,3 +213,5 @@ backend/data/medmnist/
 
 # User-uploaded images and runtime files
 /uploads/
+
+backend/ai/checkpoints/
